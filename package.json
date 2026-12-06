@@ -31,7 +31,7 @@
   },
   "homepage": "https://github.com/rezeau/h5p-drag-question-papijo#readme",
   "devDependencies": {
-    "@babel/cli": "^7.29.7",
+    "@babel/cli": "^8.1.5",
     "@babel/core": "^7.29.7",
     "@babel/plugin-transform-object-assign": "^7.29.7",
     "@babel/plugin-proposal-object-rest-spread": "^7.18.6",
