@@ -10,7 +10,7 @@ const presaveSource = fs.readFileSync(
 
 class InvalidContentSemanticsException extends Error {}
 
-const loadPresave = () => {
+const loadPresave = (handlers = {}) => {
   const presaveApi = {
     checkNestedRequirements(content, path) {
       return path
@@ -26,7 +26,7 @@ const loadPresave = () => {
     H5PEditor: {
       Presave: presaveApi,
     },
-    H5PPresave: {},
+    H5PPresave: handlers,
   };
 
   vm.runInNewContext(presaveSource, sandbox, {
@@ -34,7 +34,7 @@ const loadPresave = () => {
   });
 
   return {
-    calculate: sandbox.H5PPresave['H5P.DragQuestion'],
+    calculate: sandbox.H5PPresave['H5P.DragQuestionPapiJo'],
     presaveApi,
   };
 };
@@ -53,6 +53,17 @@ const runCalculation = (content) => {
 };
 
 describe('Drag Question presave maximum score', () => {
+  it('registers the customized handler without overwriting the official handler', () => {
+    const officialHandler = vi.fn();
+    const handlers = { 'H5P.DragQuestion': officialHandler };
+    const { calculate } = loadPresave(handlers);
+
+    expect(calculate).toBeTypeOf('function');
+    expect(handlers['H5P.DragQuestionPapiJo']).toBe(calculate);
+    expect(handlers['H5P.DragQuestion']).toBe(officialHandler);
+    expect(officialHandler).not.toHaveBeenCalled();
+  });
+
   it('rejects content without the required task structure', () => {
     const { calculate } = loadPresave();
 

@@ -4,12 +4,12 @@ var H5PEditor = H5PEditor || {};
 var H5PPresave = H5PPresave || {};
 
 /**
- * Resolve the presave logic for the content type Drag Question
+ * Resolve the presave logic for the content type Drag Question Papi Jo
  * @param {object} content
  * @param finished
  * @class
  */
-H5PPresave['H5P.DragQuestion'] = function (content, finished) {
+H5PPresave['H5P.DragQuestionPapiJo'] = function (content, finished) {
   const presave = H5PEditor.Presave;
   let score = 0;
   let correctDropZones = [];
